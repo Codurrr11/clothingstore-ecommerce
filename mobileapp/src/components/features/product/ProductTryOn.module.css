@@ -1,0 +1,298 @@
+.dialog {
+  --pad: clamp(16px, 3.5vw, 26px);
+  --maroon: #540b14;
+  --maroon-dark: #3c070e;
+  --cream: #fdfaf5;
+  --gold-line: #eadeca;
+  position: fixed;
+  inset: 0;
+  width: min(548px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #cfa75a99;
+  border-radius: 22px;
+  background: var(--cream);
+  color: #503c31;
+  box-shadow: 0 24px 90px #28070442;
+}
+
+.dialog::backdrop {
+  background: rgb(38 21 25 / 68%);
+  backdrop-filter: blur(5px);
+}
+
+.header,
+.resultHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--pad);
+}
+
+.header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 2px solid #cfa451;
+  background: linear-gradient(112deg, var(--maroon-dark), #681e28);
+  color: var(--cream);
+}
+
+.header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 60%;
+  background: repeating-linear-gradient(48deg, transparent 0 11px, #edc97829 11px 12px),
+    repeating-linear-gradient(-48deg, transparent 0 11px, #edc97824 11px 12px);
+  mask-image: linear-gradient(to right, transparent, #000);
+  content: "";
+}
+
+.header h2,
+.resultHeader h2 {
+  font: 400 clamp(23px, 5vw, 32px)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  margin-top: 6px;
+  color: #f2ddcb;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.resultHeader {
+  align-items: center;
+  padding-bottom: 0;
+  color: var(--maroon);
+}
+
+.iconButton {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.header .iconButton {
+  border-color: #ffffff55;
+  background: var(--maroon-dark);
+  color: var(--cream);
+}
+
+.body,
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.body { padding: var(--pad); }
+
+.pair {
+  display: grid;
+  grid-template-columns: min(39%, 176px, 29dvh) minmax(0, 1fr);
+  gap: clamp(10px, 2vw, 18px);
+}
+
+.reference,
+.picker {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto 1fr;
+  gap: 7px;
+  color: #684c3b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.productPhoto {
+  position: relative;
+  display: grid;
+  min-height: 148px;
+  aspect-ratio: 2 / 3;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f3e8d8;
+}
+
+.productPhoto img { object-fit: contain; }
+
+.upload {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px dashed #bc9c6e;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 50% 40%, #fffcf7, #f3e8d8);
+  color: var(--maroon);
+  text-align: center;
+}
+
+.upload input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload small { font-size: 12px; font-weight: 400; color: #665348; }
+
+.hasPhoto {
+  justify-content: flex-end;
+  border-style: solid;
+}
+
+.hasPhoto img {
+  position: absolute;
+  inset: 5px 5px 48px;
+  width: calc(100% - 10px);
+  height: calc(100% - 53px);
+  object-fit: contain;
+}
+
+.portrait {
+  display: grid;
+  width: 48px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--gold-line);
+  border-radius: 24px 24px 9px 9px;
+  background: var(--cream);
+  color: #a06d1f;
+}
+
+.pickAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  background: #fbf5eb;
+}
+
+.guide p {
+  display: flex;
+  flex: 1 1 104px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.guide p svg { flex: none; color: #a06d1f; }
+
+.examples {
+  display: grid;
+  max-width: 232px;
+  flex: 1.5 1 156px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.examples li {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: #f3e8d8 url("/try-on/photo-examples.webp") 0 0 / 200% 200% no-repeat;
+}
+
+.examples li:first-child { outline: 2px solid #36804b; outline-offset: -1px; }
+.examples li:nth-child(2) { background-position: 100% 0; }
+.examples li:nth-child(3) { background-position: 0 100%; }
+.examples li:nth-child(4) { background-position: 100% 100%; }
+
+.examples svg {
+  position: absolute;
+  top: -3px;
+  right: -2px;
+  padding: 1px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #aa432c;
+  color: #fff;
+}
+
+.examples li:first-child svg { background: #327744; }
+
+.primary,
+.gallery,
+.resultActions > * {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  min-height: 46px;
+  border-color: var(--maroon);
+  background: linear-gradient(135deg, #6f1421, var(--maroon) 52%, var(--maroon-dark));
+  color: #fff;
+}
+
+.primary:disabled { opacity: 0.65; cursor: wait; }
+.gallery { justify-self: center; color: var(--maroon); }
+.status { color: var(--maroon); font-size: 13px; text-align: center; }
+
+.resultFrame { position: relative; }
+.resultFrame .iconButton { position: absolute; top: 8px; right: 8px; }
+
+.resultPhoto {
+  max-height: 57dvh;
+  overflow: auto;
+  border: 1px solid var(--gold-line);
+  border-radius: 12px;
+  background: #f3e8d8;
+}
+
+.resultPhoto img { width: 100%; max-height: 57dvh; object-fit: contain; }
+.zoomed img { width: 175%; max-width: none; max-height: none; }
+.resultActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.resultActions > * { flex: 1 1 auto; }
+.resultActions a:not(.primary) { border-color: var(--gold-line); color: var(--maroon); }
+
+.dialog :is(a, button, [tabindex]):focus-visible,
+.upload:focus-within { outline: 2px solid #a06d1f; outline-offset: 3px; }
+
+@media (hover: hover) {
+  .upload:hover { border-color: var(--maroon); }
+  .primary:hover:enabled, a.primary:hover { background: var(--maroon-dark); }
+  .gallery:hover { text-decoration: underline; }
+}

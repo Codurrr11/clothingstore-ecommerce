@@ -1,0 +1,103 @@
+/**
+ * RK ADMIN — ABOUT INTRO & APPROACH FORM STYLES
+ */
+
+/* Input Leading Icons */
+.admin-input-icon-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.admin-input-icon {
+    position: absolute;
+    left: 11px;
+    font-size: 14px;
+    color: var(--admin-text-muted, #94a3b8);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.admin-form-input--with-icon {
+    padding-left: 35px !important;
+}
+
+.admin-form-input:focus,
+.admin-form-textarea:focus {
+    border-color: var(--admin-accent, #8b1d2c) !important;
+    box-shadow: 0 0 0 3px rgba(139, 29, 44, 0.09) !important;
+}
+
+/* Shiny Specular Badges */
+.admin-badge-shiny {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 9999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.admin-badge-shiny--gold {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #854d0e;
+    box-shadow: 0 1px 2px rgba(217, 119, 6, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.admin-badge-shiny--arch {
+    background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%);
+    border: 1px solid rgba(192, 38, 211, 0.3);
+    color: #86198f;
+    box-shadow: 0 1px 2px rgba(192, 38, 211, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.admin-badge-shiny--gold::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    transform: skewX(-20deg);
+    border-radius: 9999px;
+    pointer-events: none;
+    animation: shinySweep 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes shinySweep {
+    0%, 70% { left: -120%; }
+    100%    { left: 160%; }
+}
+
+/* Arch Thumbnail Contours */
+.admin-body .admin-file-dropzone__thumb--arch-right {
+    width: 58px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px 22px 4px 4px;
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.admin-body .admin-file-dropzone__thumb--arch-left {
+    width: 58px;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 22px 4px 4px 4px;
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}

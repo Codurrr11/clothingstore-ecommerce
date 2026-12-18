@@ -1,0 +1,42 @@
+/**
+ * RK ADMIN — HOME FAQ PAGE STYLES
+ *
+ * Only what admin.css does not already cover. The heading form, the table, the
+ * modal and every form control are the shared admin markup; what is left is the
+ * position badge, the clamped answer preview, and a slightly wider modal so the
+ * two textareas have room.
+ */
+
+/* --- Position column ------------------------------------------------------ */
+.admin-col-order {
+    width: 58px;
+    white-space: nowrap;
+}
+
+.admin-faq-index {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--admin-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Answer preview ------------------------------------------------------- */
+.admin-faq-answer {
+    margin: 4px 0 0;
+    max-width: 620px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--admin-text-muted);
+
+    /* Two lines is enough to recognise an answer; the full text is in the edit
+       modal, so clamping keeps every row the same height. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- Question modal ------------------------------------------------------- */
+#faqModalOverlay .admin-modal {
+    max-width: 560px;
+}

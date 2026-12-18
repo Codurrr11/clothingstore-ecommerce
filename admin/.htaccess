@@ -1,0 +1,43 @@
+# RK ADMIN
+# Every page except login.php and first-run register.php requires an admin
+# session (see includes/auth.php: require_admin_login()).
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Includes are partials, never a page: block direct hits
+    RewriteRule (^|/)includes/ - [F,L]
+
+    # Legacy fallback: transparently serve any /admin/uploads/* requests from ../uploads/*
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^uploads/(.*)$ ../uploads/$1 [NC,L]
+
+    # No direct access to dotfiles
+    RewriteRule (^|/)\. - [F,L]
+
+    # This folder's URL (e.g. "/admin/" or "/shop/admin/"), worked out per request
+    RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+    RewriteRule ^(.*)$ - [E=RK_BASE:%1]
+
+    # Old ".php" links typed or bookmarked: 301 to the clean URL (GET/HEAD only,
+    # so form posts and AJAX calls that still use .php keep working)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s[^\s?]*\.php[\s?] [NC]
+    RewriteRule ^index\.php$ %{ENV:RK_BASE} [R=301,L]
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s[^\s?]*\.php[\s?] [NC]
+    RewriteRule ^([^/]+)\.php$ %{ENV:RK_BASE}$1 [R=301,L]
+
+    # Clean URL to page: /admin/orders serves orders.php
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^/.]+)$ $1.php [L]
+</IfModule>
+
+# Keep the admin out of search results even if it is reachable
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>

@@ -1,0 +1,16 @@
+# Include in the Next.js app VirtualHost. Set this directory to the deployed
+# app's public directory. Keep these aliases outside the Next.js proxy.
+ProxyPass /_app-errors/ !
+AliasMatch "^/_app-errors/(app-(?:404|500|501|502|503)\.html)$" "/var/www/clothingstore/mobileapp/public/$1"
+<Directory /var/www/clothingstore/mobileapp/public>
+    Options -Indexes
+    Require all granted
+</Directory>
+ErrorDocument 404 /_app-errors/app-404.html
+ErrorDocument 500 /_app-errors/app-500.html
+ErrorDocument 501 /_app-errors/app-501.html
+ErrorDocument 502 /_app-errors/app-502.html
+ErrorDocument 503 /_app-errors/app-503.html
+
+# Use proxy error overrides only on the browser proxy if desired.
+# Keep API responses and Next.js 404/runtime responses handled by the app.

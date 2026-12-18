@@ -1,0 +1,16 @@
+/**
+ * RK ADMIN — HOME ABOUT SECTION PAGE STYLES
+ *
+ * The page reuses the shared two-column form shell (.admin-product-layout),
+ * form cards and grids from admin.css, so the only thing left to state here is
+ * the portrait aspect on the upload dropzone — the shared thumb is a 50px
+ * square. Scoped to .admin-body so it wins over that rule and over
+ * `.admin-body img { max-width: 100% }`.
+ */
+
+.admin-body .admin-file-dropzone__thumb--tall {
+    width: 42px;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+}

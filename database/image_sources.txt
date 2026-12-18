@@ -1,0 +1,42 @@
+# Clothing Store — Verified Free Image Sources (Unsplash)
+# All URLs are commercially usable under the Unsplash License (https://unsplash.com/license)
+# Verified HTTP 200 (image/jpeg) on 2026-12-18
+
+[Hero Banners]
+assets/images/banners/clothing-banner-1.jpg | AI-generated wide 16:9 editorial banner — Tailored shirts in minimalist boutique (Hero Slide 1)
+assets/images/banners/clothing-banner-2.jpg | AI-generated wide 16:9 editorial banner — Chinos, jeans, tees & polos lookbook (Hero Slide 2)
+assets/images/banners/clothing-banner-3.jpg | AI-generated wide 16:9 editorial banner — Denim, bomber, leather & winter jackets (Hero Slide 3)
+
+[Shirts]
+https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80&auto=format&fit=crop | Unsplash — Formal & casual button-down shirts
+https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=80&auto=format&fit=crop | Unsplash — Crisp white menswear shirt
+https://images.unsplash.com/photo-1589310243389-96a5483213a8?w=600&q=80&auto=format&fit=crop | Unsplash — Checked / casual button-up shirt
+https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=600&q=80&auto=format&fit=crop | Unsplash — Breathable linen shirt
+https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=600&q=80&auto=format&fit=crop | Unsplash — Tailored formal shirt & suiting
+
+[Pants]
+https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80&auto=format&fit=crop | Unsplash — Tailored formal trousers
+https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600&q=80&auto=format&fit=crop | Unsplash — Classic chino pants
+https://images.unsplash.com/photo-1488161628813-04466f872be2?w=600&q=80&auto=format&fit=crop | Unsplash — Smart-casual chinos & menswear
+https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80&auto=format&fit=crop | Unsplash — Classic denim jeans
+https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&q=80&auto=format&fit=crop | Unsplash — Slim fit blue jeans
+https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80&auto=format&fit=crop | Unsplash — Utility cargo pants
+https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80&auto=format&fit=crop | Unsplash — Streetwear cargo & casual wear
+
+[T-Shirts]
+https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&q=80&auto=format&fit=crop | Unsplash — Classic white round neck t-shirt
+https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80&auto=format&fit=crop | Unsplash — Black cotton crew neck t-shirt
+https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80&auto=format&fit=crop | Unsplash — Grey everyday t-shirt
+https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&q=80&auto=format&fit=crop | Unsplash — Collared polo t-shirt
+https://images.unsplash.com/photo-1584735174914-6b1272458e3e?w=600&q=80&auto=format&fit=crop | Unsplash — Graphic print t-shirt
+https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80&auto=format&fit=crop | Unsplash — Minimalist oversized t-shirt
+
+[Jackets]
+https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=600&q=80&auto=format&fit=crop | Unsplash — Classic blue denim jacket
+https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600&q=80&auto=format&fit=crop | Unsplash — Vintage wash denim jacket
+https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80&auto=format&fit=crop | Unsplash — Structured bomber jacket
+https://images.unsplash.com/photo-1492447166138-50c3889fccb1?w=600&q=80&auto=format&fit=crop | Unsplash — Olive casual bomber jacket
+https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80&auto=format&fit=crop | Unsplash — Black biker leather jacket
+https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80&auto=format&fit=crop | Unsplash — Tailored winter coat & jacket
+https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80&auto=format&fit=crop | Unsplash — Warm winter layering & fleece
+https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80&auto=format&fit=crop | Unsplash — Tailored outerwear & blazer

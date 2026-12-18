@@ -1,0 +1,60 @@
+/**
+ * RK ADMIN — HOME TESTIMONIALS PAGE STYLES
+ *
+ * Only what admin.css does not already cover. The heading form, the table, the
+ * modal and every form control are the shared admin markup; what is left is the
+ * reviewer cell, the star column, the form's own action row, and a slightly
+ * wider modal so the paired fields inside it are not cramped.
+ */
+
+/* --- Action row under a standalone form card ------------------------------ */
+.admin-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+}
+
+/* --- Reviewer cell -------------------------------------------------------- */
+.admin-body .admin-review-avatar {
+    border-radius: 50%;
+}
+
+.admin-review-location {
+    display: block;
+    margin-top: 1px;
+    font-size: 11.5px;
+    color: var(--admin-text-muted);
+}
+
+.admin-review-quote {
+    margin: 4px 0 0;
+    max-width: 460px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--admin-text-muted);
+
+    /* Two lines is enough to recognise a review; the full text is in the edit
+       modal, so clamping keeps every row the same height. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- Rating column -------------------------------------------------------- */
+.admin-col-rating {
+    width: 96px;
+    white-space: nowrap;
+}
+
+.admin-review-stars {
+    display: inline-flex;
+    gap: 2px;
+    font-size: 11px;
+    color: #f59e0b;
+}
+
+/* --- Review modal --------------------------------------------------------- */
+#reviewModalOverlay .admin-modal {
+    max-width: 560px;
+}

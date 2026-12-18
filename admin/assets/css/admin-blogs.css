@@ -1,0 +1,351 @@
+/**
+ * RK ADMIN — JOURNAL / BLOGS STYLING
+ * Minimal, executive aesthetic adhering strictly to admin design system tokens.
+ */
+
+/* ==========================================================================
+   1. BLOG CATALOG TABLE SPECIFIC STYLES
+   ========================================================================== */
+
+.admin-blog-thumb-wrap {
+    position: relative;
+    width: 60px;
+    height: 48px;
+    border-radius: var(--admin-radius-xs, 6px);
+    overflow: hidden;
+    background-color: var(--admin-subtle-bg, #f7f7f9);
+    border: 1px solid var(--admin-border, #e5e7eb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.admin-blog-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--admin-t, 0.2s ease);
+}
+
+.admin-blog-thumb-wrap:hover .admin-blog-thumb {
+    transform: scale(1.08);
+}
+
+.admin-blog-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 520px;
+}
+
+.admin-blog-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-blog-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--admin-text-primary, #111827);
+    text-decoration: none;
+    line-height: 1.35;
+    transition: color var(--admin-t, 0.2s ease);
+}
+
+.admin-blog-title:hover {
+    color: var(--admin-accent, #8b1d2c);
+    text-decoration: underline;
+}
+
+.admin-blog-excerpt-snippet {
+    font-size: 12px;
+    color: var(--admin-text-muted, #6b7280);
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 480px;
+}
+
+.admin-blog-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--admin-text-muted, #6b7280);
+    margin-top: 1px;
+}
+
+.admin-blog-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.admin-blog-meta-author {
+    font-weight: 600;
+    color: var(--admin-text-secondary, #374151);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.admin-blog-meta-sep {
+    color: var(--admin-border-dark, #cbd5e1);
+}
+
+.admin-blog-readtime-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background-color: var(--admin-subtle-bg, #f3f4f6);
+    color: var(--admin-text-secondary, #4b5563);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* Category Pill */
+.admin-blog-category-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: rgba(139, 29, 44, 0.06);
+    color: var(--admin-accent, #8b1d2c);
+    border: 1px solid rgba(139, 29, 44, 0.14);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Tag Pills Group */
+.admin-blog-tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 220px;
+}
+
+.admin-blog-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 500;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+/* Status Badges */
+.admin-blog-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-blog-status-badge--pub {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.admin-blog-status-badge--draft {
+    background-color: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+}
+
+/* ==========================================================================
+   2. BLOG FORM SPECIFIC STYLES
+   ========================================================================== */
+
+/* Editorial Quote Field Visual Cue */
+.admin-form-quote-wrap {
+    position: relative;
+    padding-left: 14px;
+    border-left: 3px solid var(--admin-accent, #8b1d2c);
+}
+
+.admin-form-textarea--quote {
+    font-style: italic;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+/* Status Radio Pill Toggle */
+.admin-status-toggle-group {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-status-radio-card {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--admin-border, #e5e7eb);
+    border-radius: var(--admin-radius-xs, 6px);
+    background-color: #ffffff;
+    cursor: pointer;
+    transition: all var(--admin-t, 0.2s ease);
+}
+
+.admin-status-radio-card:hover {
+    border-color: var(--admin-border-dark, #cbd5e1);
+    background-color: var(--admin-subtle-bg, #f8fafc);
+}
+
+.admin-status-radio-card input[type="radio"] {
+    margin: 0;
+    accent-color: var(--admin-accent, #8b1d2c);
+}
+
+.admin-status-radio-card.is-selected {
+    border-color: var(--admin-accent, #8b1d2c);
+    background-color: rgba(139, 29, 44, 0.03);
+}
+
+.admin-status-radio-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--admin-text-primary, #111827);
+}
+
+.admin-status-radio-desc {
+    font-size: 10.5px;
+    color: var(--admin-text-muted, #6b7280);
+}
+
+/* Quick Tag Suggestion Chips */
+.admin-quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.admin-quick-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    border-radius: 12px;
+    background-color: var(--admin-subtle-bg, #f3f4f6);
+    border: 1px solid var(--admin-border, #e5e7eb);
+    font-size: 10.5px;
+    color: var(--admin-text-secondary, #4b5563);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+}
+
+.admin-quick-tag-chip:hover {
+    border-color: var(--admin-accent, #8b1d2c);
+    color: var(--admin-accent, #8b1d2c);
+    background-color: rgba(139, 29, 44, 0.04);
+}
+
+.admin-quick-tag-chip.is-active {
+    background-color: var(--admin-accent, #8b1d2c);
+    border-color: var(--admin-accent, #8b1d2c);
+    color: #ffffff;
+}
+
+/* Delete confirmation modal */
+.admin-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.admin-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.admin-modal-dialog {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    max-width: 440px;
+    width: 90%;
+    overflow: hidden;
+    transform: scale(0.95);
+    transition: transform 0.2s ease;
+}
+
+.admin-modal-backdrop.is-open .admin-modal-dialog {
+    transform: scale(1);
+}
+
+.admin-modal-header {
+    padding: 16px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--admin-border, #e5e7eb);
+}
+
+.admin-modal-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--admin-text-primary, #111827);
+    margin: 0;
+}
+
+.admin-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: var(--admin-text-muted, #9ca3af);
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px;
+}
+
+.admin-modal-close:hover {
+    color: var(--admin-text-primary, #111827);
+}
+
+.admin-modal-body {
+    padding: 20px;
+    font-size: 13px;
+    color: var(--admin-text-secondary, #4b5563);
+    line-height: 1.5;
+}
+
+.admin-modal-footer {
+    padding: 12px 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    background-color: var(--admin-subtle-bg, #f8fafc);
+    border-top: 1px solid var(--admin-border, #e5e7eb);
+}

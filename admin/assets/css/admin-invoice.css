@@ -1,0 +1,618 @@
+/**
+ * RK ADMIN — GST TAX INVOICE ("bill") DESIGN
+ * The storefront's heritage look on one A4 page: a wine header band edged
+ * with a woven zari stripe, cream panels with gold rules, Playfair Display
+ * for names and figures, Satisfy for the thank-you line.
+ * Page chrome (toolbar, sheet, print reset) lives in admin-print.css.
+ */
+
+.bill {
+    --b-wine: #540b14;
+    --b-wine-deep: #2b060a;
+    --b-gold: #c5a059;
+    --b-gold-light: #e7c27d;
+    --b-gold-soft: #ead9b4;
+    --b-cream: #faf5ea;
+    --b-cream-deep: #f3e9d4;
+    --b-ink: #1c1917;
+    --b-body: #44403c;
+    --b-muted: #8a817c;
+    --b-line: #ece3d1;
+    --b-green: #3f6b2a;
+
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--b-body);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Thin gold frame around the whole page, like a saree border */
+.bill::before {
+    content: "";
+    position: absolute;
+    inset: 5mm;
+    border: 1px solid var(--b-gold-soft);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bill > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Header band ---------- */
+.bill__band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 11mm 13mm 8mm;
+    background:
+        repeating-linear-gradient(135deg, rgba(231, 194, 125, 0.06) 0 2px, transparent 2px 12px),
+        radial-gradient(circle at 85% -20%, rgba(231, 194, 125, 0.28), transparent 55%),
+        linear-gradient(120deg, var(--b-wine) 0%, var(--b-wine-deep) 100%);
+    color: #fff;
+}
+
+.bill__brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.bill__logo {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 7px;
+    border-radius: 50%;
+    background: var(--b-cream);
+    box-shadow: 0 0 0 2px var(--b-gold), 0 0 0 5px rgba(231, 194, 125, 0.25);
+}
+
+.bill__logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.bill__brand-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.bill__brand-tag {
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--b-gold-light);
+}
+
+.bill__title {
+    text-align: right;
+}
+
+.bill__title-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--b-gold-light);
+}
+
+.bill__title-no {
+    margin: 2px 0 1px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.bill__title-copy {
+    font-size: 8.5px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* Woven zari stripe */
+.bill__zari {
+    height: 7px;
+    background:
+        repeating-linear-gradient(90deg, var(--b-gold-light) 0 7px, var(--b-gold) 7px 10px, var(--b-wine) 10px 13px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(43, 6, 10, 0.4);
+}
+
+.bill__zari--bottom {
+    margin-top: 0;
+}
+
+/* ---------- Seller strip ---------- */
+.bill__seller,
+.bill__ids {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 18px;
+    padding: 0 13mm;
+    text-align: center;
+}
+
+.bill__seller {
+    padding-top: 9px;
+    color: var(--b-body);
+}
+
+.bill__seller i {
+    color: var(--b-gold);
+    margin-right: 2px;
+}
+
+.bill__ids {
+    padding-top: 3px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--b-line);
+    margin: 0 13mm;
+    padding-left: 0;
+    padding-right: 0;
+    font-size: 10.5px;
+    color: var(--b-ink);
+}
+
+.bill__ids b {
+    margin-right: 3px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--b-wine);
+}
+
+/* ---------- Body ---------- */
+.bill__body {
+    flex: 1;
+    padding: 12px 13mm 0;
+}
+
+.bill__label {
+    margin-bottom: 4px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--b-gold);
+}
+
+.bill__muted {
+    color: var(--b-muted);
+    font-size: 10px;
+}
+
+.bill__strong {
+    font-weight: 700;
+    color: var(--b-ink);
+}
+
+/* Key facts */
+.bill__facts {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 0.8fr 1fr 1.35fr;
+    margin-bottom: 12px;
+    border: 1px solid var(--b-line);
+    border-radius: 8px;
+    background: var(--b-cream);
+    overflow: hidden;
+}
+
+.bill__facts > div {
+    padding: 8px 10px;
+    border-left: 1px solid var(--b-line);
+}
+
+.bill__facts > div:first-child {
+    border-left: 0;
+}
+
+.bill__facts span {
+    display: block;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--b-muted);
+}
+
+.bill__facts strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--b-ink);
+}
+
+.bill__pay {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 8.5px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.bill__pay--paid {
+    background: #e8f1e3;
+    color: var(--b-green);
+}
+
+.bill__pay--due {
+    background: #fdeee6;
+    color: #9a3412;
+}
+
+/* Parties */
+.bill__parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.bill__party {
+    padding: 9px 12px 9px 14px;
+    border: 1px solid var(--b-line);
+    border-left: 3px solid var(--b-gold);
+    border-radius: 0 8px 8px 0;
+}
+
+.bill__party p {
+    margin: 0 0 2px;
+}
+
+.bill__party-name {
+    margin-bottom: 2px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--b-wine);
+}
+
+/* Items */
+.bill__items {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 14px;
+}
+
+.bill__items th {
+    padding: 8px 7px;
+    background: var(--b-cream-deep);
+    border-top: 1px solid var(--b-gold-soft);
+    border-bottom: 2px solid var(--b-gold);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--b-wine);
+    white-space: nowrap;
+}
+
+.bill__items th:first-child {
+    border-radius: 6px 0 0 0;
+}
+
+.bill__items th:last-child {
+    border-radius: 0 6px 0 0;
+}
+
+.bill__items td {
+    padding: 9px 7px;
+    border-bottom: 1px solid var(--b-line);
+    vertical-align: top;
+}
+
+.bill__items tbody tr:nth-child(even) td {
+    background: #fdfbf6;
+}
+
+.bill .c {
+    text-align: center;
+}
+
+.bill .r {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.bill__idx {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--b-gold);
+    border-radius: 50%;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--b-wine);
+}
+
+.bill__item-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--b-ink);
+}
+
+/* Summary row */
+.bill__summary {
+    display: grid;
+    grid-template-columns: 1fr 74mm;
+    gap: 16px;
+    align-items: start;
+}
+
+.bill__words {
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    background: var(--b-cream);
+    border-left: 3px solid var(--b-wine);
+    border-radius: 0 8px 8px 0;
+}
+
+.bill__words p {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--b-ink);
+}
+
+.bill__hsn {
+    width: 100%;
+    margin-bottom: 10px;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.bill__hsn th {
+    padding: 5px 6px;
+    border-bottom: 1px solid var(--b-gold-soft);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-align: left;
+    text-transform: uppercase;
+    color: var(--b-muted);
+}
+
+.bill__hsn td {
+    padding: 5px 6px;
+    border-bottom: 1px dashed var(--b-line);
+}
+
+.bill__note p {
+    margin: 0 0 6px;
+    font-size: 10px;
+    color: var(--b-body);
+}
+
+/* Totals card */
+.bill__totals {
+    position: relative;
+    padding: 10px 14px 4px;
+    border: 1px solid var(--b-gold-soft);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.bill__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--b-line);
+}
+
+.bill__row span:last-child {
+    font-weight: 600;
+    color: var(--b-ink);
+}
+
+.bill__grand {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px -14px;
+    padding: 10px 14px;
+    background: linear-gradient(120deg, var(--b-wine) 0%, var(--b-wine-deep) 100%);
+    color: #fff;
+    box-shadow: inset 0 -2px 0 var(--b-gold);
+}
+
+.bill__grand span {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--b-gold-light);
+}
+
+.bill__grand strong {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.bill__row--due {
+    border-bottom: 0;
+}
+
+/* Round "PAID" stamp */
+.bill__stamp {
+    flex-shrink: 0;
+    align-self: center;
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--b-green);
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px var(--b-green);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--b-green);
+    transform: rotate(-14deg);
+    opacity: 0.85;
+}
+
+/* ---------- Footer ---------- */
+.bill__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin: 16px 13mm 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--b-line);
+}
+
+.bill__script {
+    font-family: "Satisfy", "Brush Script MT", cursive;
+    font-size: 21px;
+    line-height: 1.2;
+    color: var(--b-wine);
+}
+
+.bill__thanks p {
+    margin: 3px 0 0;
+    max-width: 105mm;
+}
+
+.bill__sign {
+    flex-shrink: 0;
+    min-width: 52mm;
+    text-align: center;
+}
+
+.bill__sign-for {
+    font-weight: 600;
+    color: var(--b-ink);
+}
+
+.bill__sign-line {
+    margin-top: 30px;
+    padding-top: 4px;
+    border-top: 1px solid var(--b-ink);
+    font-size: 9.5px;
+    color: var(--b-muted);
+}
+
+.bill__computer {
+    padding: 8px 13mm 10mm;
+    text-align: center;
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+    color: var(--b-muted);
+}
+
+/* Cancelled watermark */
+.bill.is-cancelled::after {
+    content: "CANCELLED";
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%) rotate(-24deg);
+    font-size: 96px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: rgba(159, 18, 57, 0.12);
+    pointer-events: none;
+}
+
+/* ---------- Print & small screens ---------- */
+@media print {
+    .sheet--a4.bill {
+        width: 210mm;
+        min-height: 296mm;
+        padding: 0;
+    }
+
+    .bill__items tr,
+    .bill__summary,
+    .bill__foot {
+        break-inside: avoid;
+    }
+}
+
+@media screen and (max-width: 860px) {
+    .sheet--a4.bill {
+        padding: 0;
+    }
+
+    .bill__band {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .bill__title {
+        text-align: left;
+    }
+
+    .bill__facts {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bill__facts > div {
+        border-left: 0;
+        border-top: 1px solid var(--b-line);
+    }
+
+    .bill__parties,
+    .bill__summary {
+        grid-template-columns: 1fr;
+    }
+
+    .bill__body,
+    .bill__seller {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .bill__ids,
+    .bill__foot {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .bill__foot {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bill__items {
+        display: block;
+        overflow-x: auto;
+    }
+}

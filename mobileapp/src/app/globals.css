@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+:root {
+  --app-max-w: 480px;
+  /* 1 design unit: the supplied screens are drawn on a 337px-wide frame. */
+  --du: calc(min(100vw, var(--app-max-w)) / 337);
+}
+
+@theme {
+  /* Clothing Store reference swatches with lighter shades for backgrounds and borders. */
+  --color-surface: #fffdf9;
+  --color-mist: #f5f2eb;
+  --color-cream: #eee9df;
+  --color-wash: #f0ede7;
+  --color-line: #e3ddd3;
+  --color-ink: #15132d;
+  --color-ink-muted: #605c68;
+  --color-primary: #11112b;
+  --color-brand-header: #221f30;
+  --color-store-plum-ink: #32103d;
+  --color-accent: #e4dacc;
+  --color-gold: #a58577;
+  --color-gold-trim: #c9a45c;
+  --color-indigo: #5a5d77;
+  --color-indigo-deep: #15132d;
+  --color-indigo-soft: #e4e4eb;
+  --color-maroon: #4a1415;
+  --color-maroon-deep: #391011;
+  --color-price: #4a1415;
+  --color-success: #2f9e5b;
+  --color-success-ink: #14603d;
+  --color-warning: #e09a2b;
+  --color-coral: #d8664a;
+  --color-danger: #d93a3a;
+  --color-star: #e8a520;
+  --color-verified: #5a5d77;
+  --color-confetti: #a58577;
+
+  --color-auth-muted: #665260;
+  --color-auth-option: #531c50;
+  --color-auth-focus: #672258;
+  --color-auth-control: #64235e;
+  --color-auth-field-line: #e7dce5;
+  --color-auth-field: #faf5f7;
+  --color-auth-placeholder: #746773;
+  --color-auth-field-focus: #733268;
+  --color-auth-on-plum: #fff8f0;
+  --color-auth-divider: #ebdfe7;
+  --color-auth-divider-ink: #6d5a69;
+  --color-auth-option-line: #d6bed2;
+  --color-auth-wash: #f0e3eb;
+  --color-auth-wash-end: #fbf5f0;
+  --color-auth-header-ink: #fff8f2;
+  --color-auth-back-line: #deba7c;
+  --color-auth-back-fill: #381541;
+  --color-auth-header-focus: #edd197;
+  --color-auth-subtitle: #f5e8f0;
+  --color-auth-panel-line: #e7d6df;
+  --color-auth-panel: #fffdfb;
+  --color-collection-line: #dbb467;
+  --color-collection-cream: #faf0d9;
+  --color-collection-heading: #351337;
+  --color-collection-gold: #c89843;
+  --color-collection-focus: #42154d;
+  --color-collection-label: #421737;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-display--font-feature-settings: "lnum";
+
+  --text-display-xl: calc(var(--du) * 32);
+  --text-display-xl--line-height: 1.08;
+  --text-display-lg: calc(var(--du) * 23);
+  --text-display-lg--line-height: 1.1;
+  --text-display-md: calc(var(--du) * 20);
+  --text-display-md--line-height: 1.15;
+  --text-display-sm: calc(var(--du) * 16);
+  --text-display-sm--line-height: 1.2;
+  --text-button: calc(var(--du) * 14);
+  --text-title: calc(var(--du) * 15);
+  --text-title--line-height: 1.3;
+  --text-body: calc(var(--du) * 13);
+  --text-body--line-height: 1.35;
+  --text-label: calc(var(--du) * 12);
+  --text-label--line-height: 1.4;
+  --text-caption: calc(var(--du) * 11);
+  --text-caption--line-height: 1.6;
+  --text-chip: calc(var(--du) * 10);
+  --text-chip--line-height: 1.2;
+  --text-micro: calc(var(--du) * 9);
+  --text-micro--line-height: 1.3;
+
+  --radius-card: calc(var(--du) * 14);
+  --radius-field: calc(var(--du) * 12);
+  --radius-avatar: calc(var(--du) * 18);
+  --radius-panel: calc(var(--du) * 24);
+
+  --shadow-soft: 0 10px 30px -14px rgb(17 17 43 / 0.2);
+  --shadow-float: 0 12px 32px -10px rgb(17 17 43 / 0.24);
+  --shadow-bar: 0 -12px 32px -18px rgb(17 17 43 / 0.22);
+  --shadow-auth-panel: 0 12px 28px -15px #40213e55;
+  --shadow-collection-card: 0 4px 8px -3px #70501f30;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 400ms var(--ease-brand) both;
+  --animate-bump: bump 300ms var(--ease-brand);
+  --animate-nav-icon: nav-icon 420ms var(--ease-brand);
+  --animate-sheet-up: sheet-up 300ms var(--ease-brand);
+  --animate-pop: pop 500ms var(--ease-brand) both;
+  --animate-drawer-in: drawer-in 300ms var(--ease-brand);
+  --animate-twinkle: twinkle 2400ms ease-in-out infinite;
+  --animate-orbit: orbit 28s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @keyframes bump {
+    50% {
+      transform: scale(1.35);
+    }
+  }
+
+  @keyframes nav-icon {
+    from {
+      transform: translateY(3px) scale(0.8);
+    }
+    40% {
+      transform: translateY(-5px) scale(1.18);
+    }
+    70% {
+      transform: translateY(1px) scale(0.96);
+    }
+    to {
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.6) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1) rotate(20deg);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+}
+
+/* Fine dusty grain, blended over a fill so it lightens and darkens like woven fabric; it fades out on pure white. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+/* Warm cream at the top fades into the light surface. */
+@utility bg-app-glow {
+  background-image:
+    var(--grain),
+    linear-gradient(
+      180deg,
+      var(--color-cream) 0,
+      var(--color-mist) calc(var(--du) * 170),
+      var(--color-surface) calc(var(--du) * 380)
+    );
+  background-blend-mode: overlay, normal;
+  background-repeat: repeat, no-repeat;
+}
+
+@utility bg-grain-cream {
+  background-image: var(--grain), linear-gradient(180deg, var(--color-mist), var(--color-cream));
+  background-blend-mode: overlay, normal;
+}
+
+@utility bg-auth-gradient {
+  background-image: linear-gradient(180deg, var(--color-auth-wash), var(--color-auth-wash-end) 390px, var(--color-surface));
+}
+
+@utility bg-store-plum {
+  background-color: var(--color-store-plum-ink);
+  background-image: radial-gradient(ellipse at 78% 0%, #682558, transparent 66%), linear-gradient(105deg, #40134e, #280e31);
+}
+
+@utility bg-grain-wash {
+  background-image: var(--grain), linear-gradient(160deg, var(--color-indigo-soft), var(--color-wash) 55%, var(--color-cream));
+  background-blend-mode: overlay, normal;
+}
+
+@utility bg-grain-indigo {
+  background-image: var(--grain), linear-gradient(150deg, var(--color-indigo-deep), var(--color-indigo) 60%, var(--color-indigo-deep));
+  background-blend-mode: overlay, normal;
+}
+
+@utility bg-grain-maroon {
+  background-image: var(--grain), linear-gradient(100deg, var(--color-maroon-deep), var(--color-maroon));
+  background-blend-mode: overlay, normal;
+}
+
+@utility bg-grain-ink {
+  background-image: var(--grain), linear-gradient(150deg, var(--color-primary), var(--color-indigo-deep));
+  background-blend-mode: overlay, normal;
+}
+
+@utility bg-onboarding {
+  background-image: var(--grain), linear-gradient(155deg, var(--color-indigo-deep), var(--color-primary) 66%, var(--color-maroon-deep));
+  background-blend-mode: overlay, normal;
+}
+
+@utility no-search-clear {
+  &::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@utility sticky-app-header {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Inside this scope the Tailwind spacing scale counts design units, so w-184 is 184 units wide. */
+.design-scale {
+  --spacing: var(--du);
+}

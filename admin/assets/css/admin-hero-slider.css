@@ -1,0 +1,53 @@
+/**
+ * RK ADMIN — HOME HERO SLIDER PAGE STYLES
+ *
+ * Only what admin.css does not already cover. A hero slide is a landscape
+ * banner, so its cell and its dropzone preview need a 16:9 frame rather than
+ * the square thumbnail the catalog tables use; everything else — table, empty
+ * state, toolbar, modal — is the shared admin markup untouched.
+ *
+ * Both thumb rules are scoped to .admin-body because admin.css carries
+ * `.admin-body img { max-width: 100% }` and a 50px square dropzone thumb,
+ * which would otherwise win on specificity.
+ */
+
+/* --- Banner thumbnail in the table ---------------------------------------- */
+.admin-col-banner {
+    /* 76px banner + the table cell's 14px horizontal padding on each side, so
+       `.admin-body img { max-width: 100% }` does not clamp it. */
+    width: 104px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.admin-body .admin-slide-thumb {
+    display: block;
+    width: 76px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--admin-radius-xs);
+    border: 1px solid var(--admin-border);
+    background-color: var(--admin-subtle-bg);
+}
+
+/* --- Toolbar hint --------------------------------------------------------- */
+.admin-toolbar-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    color: var(--admin-text-muted);
+}
+
+.admin-toolbar-note i {
+    font-size: 13px;
+    color: var(--admin-text-light);
+}
+
+/* --- Banner preview inside the upload dropzone ---------------------------- */
+.admin-body .admin-file-dropzone__thumb--wide {
+    width: 84px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}

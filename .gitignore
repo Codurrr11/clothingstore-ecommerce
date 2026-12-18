@@ -1,0 +1,27 @@
+node_modules/
+.next/
+.DS_Store
+Thumbs.db
+/vendor
+.env
+*.env.*
+*.log
+*.tmp
+*.bak
+*.swp
+.system_generated/
+scratch/
+.vscode/
+.idea/
+
+# Live server credentials (copy from config.sample.php)
+/config.php
+/includes/cashfree-key.php
+
+# Private exports, customer uploads and local database backups
+/database/backups/
+/database/private/
+/uploads/avatars/
+/uploads/reviews/
+/uploads/refunds/
+/deploy/private/

@@ -1,0 +1,196 @@
+/**
+ * RK ADMIN — CONTACT PAGE STYLES (store locations + enquiries)
+ *
+ * Only what admin.css does not already cover. Both pages use the shared table,
+ * toolbar, modal and form markup; what is left is the multi-line cells, the
+ * status pills, and the enquiry detail list.
+ */
+
+/* --- Shared column sizing ------------------------------------------------- */
+.admin-col-phone {
+    width: 150px;
+    white-space: nowrap;
+}
+
+.admin-col-map {
+    width: 90px;
+    white-space: nowrap;
+}
+
+.admin-col-subject {
+    width: 190px;
+}
+
+.admin-col-status {
+    width: 90px;
+    white-space: nowrap;
+}
+
+.admin-store-muted {
+    color: var(--admin-text-light);
+}
+
+/* --- Store rows ----------------------------------------------------------- */
+.admin-store-city {
+    display: block;
+    margin-top: 1px;
+    font-size: 11.5px;
+    color: var(--admin-text-muted);
+}
+
+.admin-store-address {
+    margin: 4px 0 0;
+    max-width: 460px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--admin-text-muted);
+}
+
+.admin-store-phone,
+.admin-store-map {
+    font-size: 12.5px;
+    color: var(--admin-text-body);
+    text-decoration: none;
+}
+
+.admin-store-phone:hover,
+.admin-store-map:hover {
+    color: var(--admin-text-primary);
+    text-decoration: underline;
+}
+
+.admin-store-map i {
+    font-size: 11px;
+    color: var(--admin-accent);
+}
+
+/* --- Enquiry rows --------------------------------------------------------- */
+.admin-enquiry-contact {
+    display: block;
+    margin-top: 1px;
+    font-size: 11.5px;
+    color: var(--admin-text-muted);
+}
+
+.admin-enquiry-preview {
+    margin: 4px 0 0;
+    max-width: 460px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--admin-text-muted);
+
+    /* Two lines is enough to triage; the full message is in the view modal,
+       so clamping keeps every row the same height. */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.admin-enquiry-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: var(--admin-subtle-bg);
+    border: 1px solid var(--admin-border);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--admin-text-body);
+    white-space: normal;
+}
+
+/* An unread row is tinted and flagged in the left margin, so a full inbox
+   still reads at a glance. */
+.admin-table tbody tr.is-unread {
+    background-color: #fffbeb;
+    box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.admin-table tbody tr.is-unread:hover {
+    background-color: #fef6dd;
+}
+
+.admin-enquiry-status {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.admin-enquiry-status--new {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.admin-enquiry-status--read {
+    background-color: var(--admin-subtle-bg);
+    color: var(--admin-text-muted);
+}
+
+.admin-count-badge--unread {
+    background-color: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+}
+
+.admin-count-badge--unread i {
+    font-size: 14px;
+    margin-right: -2px;
+}
+
+/* --- Enquiry detail modal ------------------------------------------------- */
+.admin-enquiry-detail {
+    margin: 0 0 16px;
+    padding: 0 0 14px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-enquiry-detail__row {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 10px;
+    padding: 4px 0;
+}
+
+.admin-enquiry-detail dt {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--admin-text-muted);
+    padding-top: 2px;
+}
+
+.admin-enquiry-detail dd {
+    margin: 0;
+    font-size: 13px;
+    color: var(--admin-text-primary);
+    overflow-wrap: anywhere;
+}
+
+.admin-enquiry-detail dd a {
+    color: var(--admin-text-primary);
+    text-decoration: none;
+}
+
+.admin-enquiry-detail dd a:hover {
+    text-decoration: underline;
+}
+
+.admin-enquiry-message {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: var(--admin-radius-xs);
+    background-color: var(--admin-subtle-bg);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--admin-text-body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+#enquiryModalOverlay .admin-modal,
+#storeModalOverlay .admin-modal {
+    max-width: 560px;
+}

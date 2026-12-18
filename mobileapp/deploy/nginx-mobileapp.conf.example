@@ -1,0 +1,14 @@
+# Add inside the existing storefront server block, after building Next.js
+# with NEXT_PUBLIC_RK_BASE_PATH=/mobileapp and starting it on 127.0.0.1:3001.
+# Keep the site's PHP handler active for /mobileapp/backend/api.php.
+location = /mobileapp/ {
+    return 308 /mobileapp$is_args$args;
+}
+
+location /mobileapp {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}

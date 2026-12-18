@@ -1,0 +1,305 @@
+/* ==========================================================================
+   RK ADMIN — REPORTS & STAFF ACCESS
+   Loaded by reports.php and staff-users.php through $admin_extra_css.
+   Colours come from the admin tokens in admin.css, so dark mode follows.
+   ========================================================================== */
+
+/* --- Small shared pieces ------------------------------------------------- */
+.rk-muted   { color: var(--admin-text-muted); }
+.rk-nowrap  { white-space: nowrap; }
+.rk-req     { color: #ef4444; }
+.rk-num     { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.rk-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.rk-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--tone-neutral-bg); color: var(--tone-neutral-fg);
+    border: 1px solid var(--tone-neutral-border);
+    font-size: 11.5px; font-weight: 600; white-space: nowrap;
+}
+.rk-chip--gold { background: #fdf4e2; color: #8a5d12; border-color: #f1dcae; }
+.rk-chip--soft { background: var(--admin-track-bg); color: var(--admin-text-muted); border-color: transparent; font-weight: 500; }
+
+.rk-error-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+
+.rk-row-actions { display: inline-flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.rk-row-actions form { margin: 0; }
+
+/* --- Staff: team summary ------------------------------------------------ */
+.rk-team-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.rk-team-stat {
+    display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+    background: var(--admin-card); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);
+    box-shadow: var(--admin-shadow);
+}
+.rk-team-stat strong { display: block; font-size: 22px; line-height: 1.1; color: var(--admin-text-primary); }
+.rk-team-stat small  { display: block; font-size: 12px; color: var(--admin-text-muted); }
+.rk-team-stat__icon {
+    display: grid; place-items: center; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(84, 11, 20, 0.08); color: var(--admin-accent-deep); font-size: 18px;
+}
+.rk-team-stat__icon--gold  { background: #fdf4e2; color: #a06d1f; }
+.rk-team-stat__icon--green { background: var(--tone-done-bg); color: var(--tone-done-fg); }
+.rk-team-stat__icon--muted { background: var(--admin-track-bg); color: var(--admin-text-muted); }
+
+/* --- Staff: form layout -------------------------------------------------- */
+.rk-staff-form { margin-bottom: 22px; }
+.rk-staff-form > .admin-form-alert { margin-bottom: 14px; }
+.rk-staff-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+.rk-staff-card { margin: 0 !important; }
+.rk-staff-card__head {
+    display: flex; align-items: center; gap: 14px; padding: 18px var(--admin-pad);
+    border-bottom: 1px solid var(--admin-border-light);
+}
+.rk-staff-card__head--split { justify-content: space-between; }
+.rk-staff-card__head .admin-form-card__title { margin: 0; }
+.rk-staff-card__head .admin-form-card__subtitle { margin: 2px 0 0; }
+
+.rk-staff-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rk-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.rk-field--full { grid-column: 1 / -1; }
+.rk-field .admin-form-label { margin: 0; }
+
+.rk-input-icon { position: relative; flex: 1 1 auto; min-width: 0; }
+.rk-input-icon > i {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--admin-text-light); font-size: 14px; pointer-events: none;
+}
+.rk-input-icon .admin-form-input { width: 100%; padding-left: 36px; }
+
+.rk-pass { display: flex; gap: 8px; }
+.rk-pass__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 0 0 auto;
+    min-width: 40px; padding: 0 12px; border-radius: var(--admin-radius-sm);
+    border: 1px solid var(--admin-border); background: var(--admin-card); color: var(--admin-text-body);
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color var(--admin-t), color var(--admin-t);
+}
+.rk-pass__btn:hover { border-color: var(--admin-accent-deep); color: var(--admin-accent-deep); }
+
+/* Two-option segmented switch */
+.rk-seg { display: inline-flex; padding: 3px; gap: 3px; border-radius: 999px; background: var(--admin-track-bg); width: max-content; }
+.rk-seg label { position: relative; margin: 0; cursor: pointer; }
+.rk-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.rk-seg span {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: var(--admin-text-muted); transition: background-color var(--admin-t), color var(--admin-t);
+}
+.rk-seg input:checked + span { background: var(--admin-card); color: var(--admin-text-primary); box-shadow: var(--admin-shadow); }
+.rk-seg input[value="active"]:checked + span i { color: var(--tone-done-fg); }
+.rk-seg input:focus-visible + span { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+
+.rk-staff-form__actions {
+    position: sticky; bottom: 12px; z-index: 5;
+    display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; padding: 12px 14px;
+    background: var(--admin-card); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);
+    box-shadow: var(--admin-shadow-drop);
+}
+
+/* Avatars */
+.rk-avatar {
+    display: inline-grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(84, 11, 20, 0.1); color: var(--admin-accent-deep); font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+}
+.rk-avatar--lg   { flex-basis: 52px; width: 52px; height: 52px; font-size: 18px; background: var(--admin-accent-deep); color: #fce7bb; }
+.rk-avatar--gold { background: #fdf4e2; color: #a06d1f; }
+
+/* --- Staff: access ------------------------------------------------------- */
+.rk-access-count {
+    flex: 0 0 auto; padding: 5px 11px; border-radius: 999px;
+    background: var(--admin-track-bg); color: var(--admin-text-body); font-size: 12px; font-weight: 700;
+}
+.rk-access-count.is-full { background: #fdf4e2; color: #8a5d12; }
+
+.rk-access__modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.rk-access__mode {
+    position: relative; display: flex; gap: 12px; align-items: center; padding: 12px 14px; cursor: pointer; margin: 0;
+    border: 1px solid var(--admin-border); border-radius: var(--admin-radius-sm); background: var(--admin-card);
+    transition: border-color var(--admin-t), box-shadow var(--admin-t);
+}
+.rk-access__mode input { position: absolute; opacity: 0; pointer-events: none; }
+.rk-access__mode:has(input:checked) { border-color: var(--admin-accent-deep); box-shadow: 0 0 0 1px var(--admin-accent-deep) inset; }
+.rk-access__mode:has(input:focus-visible) { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+.rk-access__mode-icon {
+    display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(84, 11, 20, 0.08); color: var(--admin-accent-deep); font-size: 16px;
+}
+.rk-access__mode-icon--gold { background: #fdf4e2; color: #a06d1f; }
+.rk-access__mode strong { display: block; font-size: 13.5px; color: var(--admin-text-primary); }
+.rk-access__mode small  { display: block; font-size: 12px; color: var(--admin-text-muted); }
+
+.rk-access__bar { display: flex; gap: 14px; margin: 0 0 10px; }
+.rk-access__bar.is-hidden { visibility: hidden; }
+.rk-linkbtn {
+    display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: none; cursor: pointer;
+    font-size: 12.5px; font-weight: 600; color: var(--admin-accent-deep);
+}
+.rk-linkbtn:hover { text-decoration: underline; }
+
+.rk-access__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; transition: opacity .2s; }
+.rk-access__grid.is-disabled { opacity: .4; pointer-events: none; filter: grayscale(.4); }
+.rk-perm { position: relative; display: block; cursor: pointer; margin: 0; }
+.rk-perm input { position: absolute; opacity: 0; pointer-events: none; }
+.rk-perm__box {
+    display: flex; align-items: flex-start; gap: 11px; height: 100%; padding: 12px;
+    border: 1px solid var(--admin-border); border-radius: var(--admin-radius-sm); background: var(--admin-card);
+    transition: border-color var(--admin-t), background-color var(--admin-t), box-shadow var(--admin-t);
+}
+.rk-perm:hover .rk-perm__box { border-color: var(--admin-border-dark); }
+.rk-perm input:checked + .rk-perm__box { border-color: var(--admin-accent); background: rgba(207, 164, 81, 0.09); box-shadow: 0 0 0 1px var(--admin-accent) inset; }
+.rk-perm input:focus-visible + .rk-perm__box { outline: 2px solid var(--admin-accent); outline-offset: 2px; }
+.rk-perm__icon {
+    display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 9px;
+    background: var(--admin-track-bg); color: var(--admin-text-muted); font-size: 15px;
+    transition: background-color var(--admin-t), color var(--admin-t);
+}
+.rk-perm input:checked + .rk-perm__box .rk-perm__icon { background: var(--admin-accent-deep); color: #fce7bb; }
+.rk-perm__text { flex: 1 1 auto; min-width: 0; }
+.rk-perm__text strong { display: block; font-size: 13.5px; color: var(--admin-text-primary); }
+.rk-perm__text small  { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.45; color: var(--admin-text-muted); }
+.rk-perm__tick {
+    display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%;
+    border: 1.5px solid var(--admin-border-dark); color: transparent; font-size: 12px;
+    transition: background-color var(--admin-t), border-color var(--admin-t), color var(--admin-t);
+}
+.rk-perm input:checked + .rk-perm__box .rk-perm__tick { background: var(--admin-accent-deep); border-color: var(--admin-accent-deep); color: #fff; }
+
+.rk-access__super-note {
+    display: none; margin: 12px 0 0; padding: 10px 12px; border-radius: var(--admin-radius-sm);
+    background: #fdf4e2; color: #8a5d12; font-size: 12.5px;
+}
+.rk-access__super-note.is-visible { display: block; }
+
+/* --- Staff: team table --------------------------------------------------- */
+.rk-member { display: flex; align-items: center; gap: 11px; }
+.rk-team-table tr.is-paused td { opacity: .65; }
+.rk-team-table tr.is-paused td:last-child { opacity: 1; }
+.rk-status {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+}
+.rk-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.rk-status--on  { background: var(--tone-done-bg); color: var(--tone-done-fg); }
+.rk-status--off { background: var(--tone-neutral-bg); color: var(--tone-neutral-fg); }
+.rk-chip i { font-size: 11px; }
+
+@media (max-width: 1100px) {
+    .rk-staff-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .rk-team-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rk-staff-fields { grid-template-columns: 1fr; }
+    .rk-access__modes { grid-template-columns: 1fr; }
+    .rk-pass { flex-wrap: wrap; }
+    .rk-pass .rk-input-icon { flex-basis: 100%; }
+    .rk-staff-form__actions { bottom: 8px; }
+    .rk-staff-form__actions .admin-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* --- Reports: type tabs -------------------------------------------------- */
+.rk-report-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 6px;
+    background: var(--admin-track-bg); border-radius: 18px;
+}
+.rk-report-tabs::-webkit-scrollbar { display: none; }
+.rk-report-tab {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+    padding: 8px 14px; border-radius: 999px; text-decoration: none;
+    font-size: 13px; font-weight: 600; color: var(--admin-text-muted);
+    transition: background-color var(--admin-t), color var(--admin-t);
+}
+.rk-report-tab:hover { color: var(--admin-text-primary); }
+.rk-report-tab.is-active { background: var(--admin-card); color: var(--admin-accent-deep); box-shadow: var(--admin-shadow); }
+
+/* --- Reports: filters ---------------------------------------------------- */
+.rk-filters {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+    padding: 16px var(--admin-pad); margin-bottom: 16px;
+    background: var(--admin-card); border: 1px solid var(--admin-border); border-radius: var(--admin-radius);
+}
+.rk-filters__field { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
+.rk-filters__field .admin-form-label { margin: 0; }
+.rk-filters__field .admin-form-input,
+.rk-filters__field .admin-form-select { min-height: 38px; }
+.rk-quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rk-quick a {
+    padding: 6px 11px; border-radius: 999px; border: 1px solid var(--admin-border);
+    font-size: 12px; font-weight: 600; color: var(--admin-text-body); text-decoration: none; background: var(--admin-card);
+}
+.rk-quick a:hover, .rk-quick a.is-active { border-color: var(--admin-accent-deep); color: var(--admin-accent-deep); }
+.rk-filters__spacer { flex: 1 1 auto; }
+
+/* --- Reports: export buttons --------------------------------------------- */
+.rk-export { display: flex; flex-wrap: wrap; gap: 8px; }
+.rk-export .admin-btn { gap: 7px; }
+.rk-export__excel { background: #107c41 !important; border-color: #107c41 !important; color: #fff !important; }
+.rk-export__excel:hover { background: #0b5f31 !important; }
+.rk-export__pdf   { background: #b91c1c !important; border-color: #b91c1c !important; color: #fff !important; }
+.rk-export__pdf:hover { background: #991b1b !important; }
+
+/* --- Reports: metrics ---------------------------------------------------- */
+.rk-metrics { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important; margin-bottom: 16px; }
+.rk-metrics .admin-metric-card__value { font-size: 22px; }
+
+/* --- Reports: tables ----------------------------------------------------- */
+.rk-report-card { margin-bottom: 18px; }
+.rk-report-card__head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 14px var(--admin-pad); border-bottom: 1px solid var(--admin-border-light);
+}
+.rk-report-card__title { margin: 0; font-size: 15px; font-weight: 700; color: var(--admin-text-primary); }
+.rk-report-card__note  { margin: 2px 0 0; font-size: 12.5px; color: var(--admin-text-muted); }
+.rk-report-table td, .rk-report-table th { vertical-align: middle; }
+.rk-report-table tfoot td {
+    font-weight: 700; color: var(--admin-text-primary);
+    background: var(--admin-subtle-bg); border-top: 2px solid var(--admin-border);
+}
+.rk-report-table .rk-sub { display: block; font-size: 12px; color: var(--admin-text-muted); }
+
+/* WhatsApp chat button */
+.rk-wa {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+    background: #e8f8ee; color: #128c4a; border: 1px solid #c3ebd1;
+    font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.rk-wa:hover { background: #25d366; color: #fff; border-color: #25d366; }
+.rk-wa i { font-size: 13px; }
+
+/* Bill buttons */
+.rk-bill-btn { font-size: 12px !important; padding: 5px 10px !important; min-height: 0 !important; }
+
+/* Overview chart */
+.rk-chart-card { padding: 16px var(--admin-pad) 8px; }
+.rk-chart-wrap { position: relative; height: 260px; }
+
+@media (max-width: 768px) {
+    .rk-filters { padding: 14px; }
+    .rk-filters__field { flex: 1 1 140px; min-width: 0; }
+    .rk-filters__spacer { display: none; }
+    .rk-export { width: 100%; }
+    .rk-export .admin-btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* --- Print: just the report ---------------------------------------------- */
+@media print {
+    .admin-sidebar, .admin-topbar, .admin-header, .rk-report-tabs, .rk-filters, .rk-export,
+    .rk-noexport, .rk-row-actions, .admin-modal-overlay, .admin-page-header .admin-btn { display: none !important; }
+    .admin-main { margin: 0 !important; padding: 0 !important; }
+    .admin-content { padding: 0 !important; max-width: none !important; }
+    .admin-table-card, .rk-report-card, .admin-metric-card { box-shadow: none !important; break-inside: avoid; }
+    .admin-table-responsive { overflow: visible !important; }
+    .rk-report-table { font-size: 10.5px; }
+    body { background: #fff !important; }
+}
+
+/* Columns included in downloads only (e.g. customer email, shown under the name on screen) */
+.rk-report-table .rk-export-only { display: none; }
+
+.rk-check { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; font-size: 13px; color: var(--admin-text-body); cursor: pointer; }
+.rk-check input { accent-color: var(--admin-accent-deep); }
+
+/* Bill numbers like RK/26-27/0001 stay on one line */
+.rk-report-table td:first-child strong { white-space: nowrap; }
+
+/* Report cells stay on one line; wide tables scroll sideways instead */
+.rk-report-table th, .rk-report-table td { white-space: nowrap; }

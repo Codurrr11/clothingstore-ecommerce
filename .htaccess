@@ -1,0 +1,133 @@
+# Disable directory indexing
+Options -Indexes
+
+# Local copy lives in /clothingstore, live site at the domain root. Another sub-folder needs its own prefix here.
+<If "%{REQUEST_URI} =~ m#^/clothingstore(/|$)#">
+    ErrorDocument 404 /clothingstore/404.php
+    ErrorDocument 500 /clothingstore/500.php
+    ErrorDocument 501 /clothingstore/501.php
+    ErrorDocument 502 /clothingstore/502.php
+    ErrorDocument 503 /clothingstore/503.php
+</If>
+<Else>
+    ErrorDocument 404 /404.php
+    ErrorDocument 500 /500.php
+    ErrorDocument 501 /501.php
+    ErrorDocument 502 /502.php
+    ErrorDocument 503 /503.php
+</Else>
+
+# Deny direct access to sensitive and development files
+<FilesMatch "(?i)\.(sql|env|log|md|git|bak|tmp|swp|ini|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security response headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Compress text responses (HTML pages are 150-750 KB before compression)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Let browsers keep static files. CSS/JS links carry ?v=<file time>, so an
+# edited file is fetched again; uploads get new file names when replaced.
+<IfModule mod_headers.c>
+    <FilesMatch "(?i)\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "(?i)\.(jpe?g|png|gif|webp|avif|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "(?i)\.(woff2?|ttf|otf|eot)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to hidden files and includes folder
+    RewriteRule (^|/)\. - [F,L]
+    RewriteRule (^|/)includes/ - [F,L]
+
+    # Backups, customer exports and working files are never served
+    RewriteRule ^(scratch|deploy|migrations|tests)(/|$) - [F,L]
+
+    # Keep app source, dependencies and backend helpers outside browser access.
+    RewriteRule ^mobileapp/(?:src|node_modules|public|android)(?:/|$) - [R=404,L,NC]
+    RewriteRule ^mobileapp/backend/(?!api\.php$) - [R=404,L,NC]
+    RewriteRule ^(?:database|tools|vendor)(?:/|$) - [R=404,L,NC]
+
+    # Permit only the storefront and admin index as directory entry points.
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^(?!admin/?$).+ - [R=404,L,NC]
+
+
+    # Work out this folder's URL (e.g. "/" or "/shop/") without hardcoding it
+    RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+    RewriteRule ^(.*)$ - [E=RK_BASE:%1]
+
+    # Old ".php" links in the browser bar: 301 to the clean URL.
+    # GET/HEAD only, so form posts and AJAX calls to .php keep working.
+    # THE_REQUEST is the original request line, so internal rewrites never loop.
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s[^\s?]*\.php[\s?] [NC]
+    RewriteRule ^index\.php$ %{ENV:RK_BASE} [R=301,L]
+
+    # robots.txt and sitemap.xml are generated (correct domain and folder)
+    RewriteRule ^robots\.txt$ robots.php [L]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+    RewriteRule ^llms\.txt$ llms.php [L]
+
+    # /index is the homepage: one URL only
+    RewriteRule ^index$ %{ENV:RK_BASE} [R=301,L]
+
+    # Trailing-slash copy of a page (/shop/): 301 to /shop
+    # (real folders such as /admin/ keep their slash)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^([a-z0-9-]+)/$ %{ENV:RK_BASE}$1 [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} \s[^\s?]*\.php[\s?] [NC]
+    RewriteRule ^([^/]+)\.php$ %{ENV:RK_BASE}$1 [R=301,L]
+
+    # Hide .php extension: maps /page to /page.php
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+    # Pretty journal URLs: /journal-the-sacred-art-of-kadwa-weaving-in-pure-gold-zari
+    # Matched before the product rule so an article is never resolved as a saree.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^journal-([a-z0-9-]+)$ blog-details.php?slug=$1 [QSA,L]
+
+    # Pretty category and product URLs: /fancy-sarees, /banarasi-kora-zari-silk-saree
+    # Runs only after the rule above, so a real page always wins the name.
+    # slug-router.php opens the category if the slug is one, else the saree.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^([a-z0-9][a-z0-9-]*)$ slug-router.php?slug=$1 [QSA,L]
+
+    # Anything else that is not a real file or folder: show the 404 page.
+    # Relative target, so it works at the domain root or in any sub-folder.
+    # Missing images/CSS/JS get Apache's plain 404 instead of a full page.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_URI} !\.(?:css|js|map|png|jpe?g|gif|webp|svg|ico|woff2?|ttf|eot|mp4)$ [NC]
+    RewriteRule ^ 404.php [L]
+</IfModule>

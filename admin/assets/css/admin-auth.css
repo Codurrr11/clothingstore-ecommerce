@@ -1,0 +1,690 @@
+/**
+ * RK ADMIN — SIGN-IN PAGES (login, register, forgot & reset password)
+ * Heritage look shared with the storefront: wine, zari gold and silk cream,
+ * Playfair Display headings over Inter.
+ */
+
+:root {
+    --rk-wine: #E91E63;
+    --rk-wine-deep: #1F2233;
+    --rk-wine-hover: #C2185B;
+    --rk-gold: #E91E63;
+    --rk-gold-light: #FF80AB;
+    --rk-gold-soft: rgba(233, 30, 99, 0.25);
+    --rk-cream: #F7F7F9;
+    --rk-paper: #FFFFFF;
+    --rk-ink: #1F2233;
+    --rk-body: #4A4E5E;
+    --rk-muted: #8A8EA0;
+    --rk-line: #ECECF0;
+    --rk-input: #FFFFFF;
+    --rk-error-bg: #FDECEA;
+    --rk-error: #D93025;
+    --rk-success-bg: #E6F6EF;
+    --rk-success: #1BA672;
+    --rk-serif: "Space Grotesk", "Inter", sans-serif;
+    --rk-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body.rk-auth {
+    font-family: var(--rk-sans);
+    color: var(--rk-body);
+    background: var(--rk-cream);
+    -webkit-font-smoothing: antialiased;
+}
+
+.rk-auth__page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr);
+    min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------
+   Left: heritage photograph
+   --------------------------------------------------------------- */
+.rk-auth__hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--rk-wine-deep);
+    color: #fff;
+}
+
+.rk-auth__hero-photo {
+    position: absolute;
+    inset: 0;
+    background: url('../../../assets/images/products/combo-shirt-trousers.jpg') center top / cover no-repeat;
+    transform: scale(1.02);
+}
+
+.rk-auth__hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg, rgba(43, 6, 10, 0.35) 0%, rgba(43, 6, 10, 0) 22%),
+        linear-gradient(0deg, rgba(43, 6, 10, 0.92) 0%, rgba(43, 6, 10, 0.55) 30%, rgba(43, 6, 10, 0) 58%);
+}
+
+/* Woven zari border on the photo's inner edge */
+.rk-auth__hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 10px;
+    background:
+        repeating-linear-gradient(180deg, var(--rk-gold-light) 0 6px, var(--rk-gold) 6px 9px, var(--rk-wine) 9px 12px);
+    box-shadow: -1px 0 0 rgba(231, 194, 125, 0.6), -4px 0 0 var(--rk-wine-deep), -5px 0 0 var(--rk-gold);
+}
+
+.rk-auth__hero-top {
+    position: absolute;
+    top: 32px;
+    left: 36px;
+}
+
+.rk-auth__hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 1px solid rgba(231, 194, 125, 0.55);
+    border-radius: 999px;
+    background: rgba(43, 6, 10, 0.45);
+    backdrop-filter: blur(6px);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rk-gold-light);
+}
+
+.rk-auth__hero-bottom {
+    position: absolute;
+    left: 44px;
+    right: 56px;
+    bottom: 44px;
+    max-width: 520px;
+}
+
+.rk-auth__hero-ornament {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--rk-gold-light);
+    margin-bottom: 18px;
+}
+
+.rk-auth__hero-ornament span {
+    display: block;
+    width: 44px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+.rk-auth__hero-quote {
+    margin: 0 0 14px;
+    font-family: var(--rk-serif);
+    font-style: italic;
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.25;
+    color: #fff;
+}
+
+.rk-auth__hero-caption {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------------------------------------------------------------
+   Right: sign-in card
+   --------------------------------------------------------------- */
+.rk-auth__panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 32px 24px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(197, 160, 89, 0.14), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(84, 11, 20, 0.06), transparent 45%),
+        var(--rk-cream);
+}
+
+.rk-auth__card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 40px 34px;
+    background: var(--rk-paper);
+    border: 1px solid var(--rk-line);
+    border-radius: 6px;
+    box-shadow: 0 24px 60px -28px rgba(84, 11, 20, 0.35);
+}
+
+/* Thin gold frame inset inside the card, like a saree border */
+.rk-auth__card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid var(--rk-gold-soft);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.rk-auth__brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.rk-auth__brand img {
+    height: 54px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+.rk-auth__zari {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--rk-gold);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.rk-auth__zari span {
+    display: block;
+    width: 64px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rk-gold));
+}
+
+.rk-auth__zari span:last-child {
+    background: linear-gradient(90deg, var(--rk-gold), transparent);
+}
+
+.rk-auth__eyebrow {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rk-gold);
+}
+
+.rk-auth__headline {
+    margin: 0 0 8px;
+    text-align: center;
+    font-family: var(--rk-serif);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--rk-ink);
+}
+
+.rk-auth__headline em {
+    font-style: italic;
+    color: var(--rk-wine);
+}
+
+.rk-auth__intro {
+    margin: 0 auto 24px;
+    max-width: 340px;
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--rk-muted);
+}
+
+/* Notices */
+.rk-auth__notice {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin: 0 0 20px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    border-left: 3px solid currentColor;
+}
+
+.rk-auth__notice i {
+    font-size: 15px;
+    margin-top: 1px;
+}
+
+.rk-auth__notice--error {
+    background: var(--rk-error-bg);
+    color: var(--rk-error);
+}
+
+.rk-auth__notice--success {
+    background: var(--rk-success-bg);
+    color: var(--rk-success);
+}
+
+/* Form */
+.rk-auth__form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.rk-auth__field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rk-ink);
+}
+
+.rk-auth__input-wrap {
+    position: relative;
+}
+
+.rk-auth__input-wrap > i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--rk-gold);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.rk-auth__input {
+    width: 100%;
+    height: 48px;
+    padding: 0 44px 0 42px;
+    border: 1px solid var(--rk-line);
+    border-radius: 4px;
+    background: var(--rk-input);
+    font: 500 14px var(--rk-sans);
+    color: var(--rk-ink);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rk-auth__input::placeholder {
+    color: #b3aaa3;
+    font-weight: 400;
+}
+
+.rk-auth__input:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--rk-wine);
+    box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
+}
+
+.rk-auth__toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--rk-muted);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.rk-auth__toggle:hover,
+.rk-auth__toggle:focus-visible {
+    color: var(--rk-wine);
+    outline: none;
+    background: rgba(197, 160, 89, 0.12);
+}
+
+.rk-auth__hint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--rk-muted);
+}
+
+/* Strength meter (register / reset) */
+.rk-auth__meter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.rk-auth__meter-bars {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.rk-auth__meter-bar {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--rk-line);
+    transition: background 0.2s ease;
+}
+
+.rk-auth__meter-label {
+    font-size: 11.5px;
+    color: var(--rk-muted);
+    white-space: nowrap;
+}
+
+.rk-auth__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.rk-auth__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--rk-body);
+    cursor: pointer;
+}
+
+.rk-auth__check input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--rk-wine);
+}
+
+.rk-auth__link {
+    color: var(--rk-wine);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--rk-gold-soft);
+    transition: border-color 0.2s ease;
+}
+
+.rk-auth__link:hover,
+.rk-auth__link:focus-visible {
+    border-bottom-color: var(--rk-wine);
+    outline: none;
+}
+
+/* Primary button */
+.rk-auth__btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 50px;
+    margin-top: 4px;
+    border: 1px solid var(--rk-wine-deep);
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--rk-wine) 0%, var(--rk-wine-deep) 100%);
+    color: #fff;
+    font: 600 12.5px var(--rk-sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 0 var(--rk-gold), 0 10px 22px -12px rgba(84, 11, 20, 0.7);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.rk-auth__btn:hover {
+    filter: brightness(1.08);
+}
+
+.rk-auth__btn:active {
+    transform: translateY(1px);
+}
+
+.rk-auth__btn:focus-visible {
+    outline: 2px solid var(--rk-gold);
+    outline-offset: 3px;
+}
+
+.rk-auth__btn .rk-auth__btn-arrow {
+    color: var(--rk-gold-light);
+}
+
+.rk-auth__btn .rk-auth__spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: rk-spin 0.7s linear infinite;
+}
+
+.rk-auth__btn.is-loading {
+    pointer-events: none;
+    filter: saturate(0.8);
+}
+
+.rk-auth__btn.is-loading .rk-auth__spinner {
+    display: inline-block;
+}
+
+.rk-auth__btn.is-loading .rk-auth__btn-arrow {
+    display: none;
+}
+
+@keyframes rk-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.rk-auth__aside {
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px dashed var(--rk-line);
+    text-align: center;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--rk-muted);
+}
+
+/* Footer under the card */
+.rk-auth__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    max-width: 440px;
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--rk-muted);
+}
+
+.rk-auth__footer a {
+    color: var(--rk-body);
+    text-decoration: none;
+}
+
+.rk-auth__footer a:hover {
+    color: var(--rk-wine);
+}
+
+.rk-auth__footer i {
+    margin-right: 4px;
+    color: var(--rk-gold);
+}
+
+/* ---------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------- */
+@media (max-width: 980px) {
+    .rk-auth__page {
+        grid-template-columns: 1fr;
+    }
+
+    .rk-auth__hero {
+        min-height: 240px;
+    }
+
+    .rk-auth__hero::after {
+        top: auto;
+        left: 0;
+        width: auto;
+        height: 8px;
+        background: repeating-linear-gradient(90deg, var(--rk-gold-light) 0 6px, var(--rk-gold) 6px 9px, var(--rk-wine) 9px 12px);
+        box-shadow: none;
+    }
+
+    .rk-auth__hero-photo {
+        background-position: 50% 22%;
+    }
+
+    .rk-auth__hero-bottom {
+        left: 24px;
+        right: 24px;
+        bottom: 28px;
+    }
+
+    .rk-auth__hero-top {
+        top: 20px;
+        left: 24px;
+    }
+
+    .rk-auth__hero-quote {
+        font-size: 22px;
+    }
+
+    .rk-auth__hero-caption {
+        display: none;
+    }
+
+    .rk-auth__panel {
+        padding: 28px 16px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rk-auth__hero {
+        min-height: 180px;
+    }
+
+    .rk-auth__hero-ornament {
+        display: none;
+    }
+
+    .rk-auth__hero-quote {
+        font-size: 18px;
+    }
+
+    .rk-auth__card {
+        padding: 30px 22px 26px;
+    }
+
+    .rk-auth__headline {
+        font-size: 26px;
+    }
+
+    .rk-auth__footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rk-auth__btn,
+    .rk-auth__input,
+    .rk-auth__meter-bar {
+        transition: none;
+    }
+}
+
+
+/* ==========================================================================
+   SOBER PROFESSIONAL ADMIN LOGIN OVERRIDES
+   ========================================================================== */
+.rk-auth__hero::after,
+.rk-auth__card::before,
+.rk-auth__zari,
+.rk-auth__hero-ornament {
+    display: none !important;
+}
+
+.rk-auth__hero {
+    border-right: 1px solid #ECECF0;
+}
+
+.rk-auth__hero-shade {
+    background: linear-gradient(180deg, rgba(31, 34, 51, 0.25) 0%, rgba(31, 34, 51, 0.85) 100%) !important;
+}
+
+.rk-auth__panel {
+    background: #F7F7F9 !important;
+    background-image: none !important;
+}
+
+.rk-auth__card {
+    background: #FFFFFF !important;
+    border: 1px solid #ECECF0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(31, 34, 51, 0.06) !important;
+}
+
+.rk-auth__eyebrow {
+    color: #8A8EA0 !important;
+    letter-spacing: 0.14em !important;
+}
+
+.rk-auth__headline,
+.rk-auth__headline em {
+    font-style: normal !important;
+    color: #1F2233 !important;
+    font-weight: 600 !important;
+}
+
+.rk-auth__intro {
+    color: #4A4E5E !important;
+}
+
+.rk-auth__card input:focus {
+    border-color: #1F2233 !important;
+    box-shadow: 0 0 0 3px rgba(31, 34, 51, 0.08) !important;
+}
+
+.rk-auth__card button[type="submit"],
+.rk-auth__submit {
+    background: #1F2233 !important;
+    background-image: none !important;
+    border: 1px solid #1F2233 !important;
+    border-radius: 8px !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.rk-auth__card button[type="submit"]:hover,
+.rk-auth__submit:hover {
+    background: #E91E63 !important;
+    border-color: #E91E63 !important;
+}
